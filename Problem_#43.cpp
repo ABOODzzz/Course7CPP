@@ -97,3 +97,63 @@ int main()
 		StringToReplace, ReplaceTo, false);
 	system("pause>0");
 }
+/*
+#include<iostream>
+#include <vector>
+#include <string>
+
+using namespace std;
+
+string ReadString(string message) {
+	string s1="";
+
+	do {
+		cout << "\n" << message; getline(cin, s1); cout << endl;
+		if (s1.empty())cout << "\n\npls don't enter an empty string (: renter :\n";
+	} while (s1.empty());
+	return s1;
+}
+string ToLower(string s1){
+	string s2 = "";
+	for (char i : s1) {
+		s2 += tolower(i);
+	}return s2;
+}
+vector <string>SplitString(string s1,string delim) {
+	vector <string> vString;
+	string sWord; short pos = 0;
+	
+	while ((pos=s1.find(delim))!=string::npos) {
+		sWord = s1.substr(0, pos);
+		if (sWord != "")vString.push_back(sWord);
+		s1 = s1.erase(0, pos + delim.length());
+	}
+	if (s1 != "")vString.push_back(s1);
+	return vString;
+}
+string ReplaceString(string s1,string wordNotNeed,string wordReplaceTo,bool match) {
+	
+	vector<string>vString=SplitString(s1," ");
+	string s2=""; short pos = 0;
+	vector <string>::iterator iter = vString.begin();
+	while (iter != vString.end()) {
+		if (match) {
+			if (ToLower(*iter) == ToLower(wordNotNeed))*iter = wordReplaceTo;
+		}
+		else { if (*iter == wordNotNeed)*iter = wordReplaceTo; }
+		s2 += *iter + " ";
+		iter++;
+	}
+	s2 = s2.substr(0,s2.length()-1);
+	return s2;
+}
+
+int main() {
+	string s1 = ReadString("enter the string: ");
+	string wordNotNeed = ReadString("enter the word Not Need :");
+	string wordReplaceTo = ReadString("enter the word Replace To :");
+	cout << "\n\nthe string before any changes is : " << s1<<endl;
+	cout << "the string after changes is : (not mathc case)" << ReplaceString(s1,wordNotNeed,wordReplaceTo,true)<<endl;
+	cout << "the string after changes is(match case) : " << ReplaceString(s1, wordNotNeed, wordReplaceTo, false)<<endl;
+}
+*/
